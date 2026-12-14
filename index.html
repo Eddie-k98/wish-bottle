@@ -32,12 +32,13 @@ button,input{font:inherit}button{cursor:pointer}
 
 <style>
 header{position:sticky;top:0;z-index:4;padding:12px max(5vw,16px)}
+#lang{font:inherit;font-size:14px;padding:4px 8px;border-radius:99px;border:1px solid var(--edge);background:#ffffff22;color:var(--ink)}#lang option{color:#2a2452}
 header .glass{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 20px;border-radius:99px}
 .brand{font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.06em;color:var(--mint);text-shadow:0 0 12px #5cffc8aa}
 nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:15px;color:var(--soft)}
 .proto{font-size:13px;color:#06121a;background:var(--mint);padding:3px 10px;border-radius:99px;font-weight:700;box-shadow:0 0 14px #5cffc888}
 </style>
-<header><div class="glass"><span class="brand">ARTIST</span><nav><span>Diary</span><span>Schedule</span><span>Album</span><span>Wish Bottle</span><span class="proto">기획 프로토타입 · AI 제작</span></nav></div></header>
+<header><div class="glass"><span class="brand">ARTIST</span><nav><span>Diary</span><span>Schedule</span><span>Album</span><span>Wish Bottle</span><span class="proto" data-i="proto">기획 프로토타입 · AI 제작</span><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="ja">日本語</option><option value="en">English</option><option value="zh">中文</option></select></nav></div></header>
 
 <style>
 .hero{min-height:min(88vh,820px);display:grid;align-items:center;perspective:1200px}
@@ -67,14 +68,14 @@ nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:15px;color
 <div class="stage">
 <div class="copy layer" data-d="10">
 <span class="tag">NEXT ACTIVITY · SAMPLE CONCEPT</span>
-<h1>구름 위에서 온 편지</h1>
-<p>활동이 시작되면 열리는 웹사이트의 예시 화면입니다. 콘셉트는 활동마다 바뀌지만, 오른쪽 아래의 작은 유리병은 매번 같은 자리, 같은 포맷으로 들어갑니다.</p>
-<small>예시 콘셉트와 문구입니다.</small>
+<h1 data-i="h1">구름 위에서 온 편지</h1>
+<p data-i="heroP">활동이 시작되면 열리는 웹사이트의 예시 화면입니다. 콘셉트는 활동마다 바뀌지만, 오른쪽 아래의 작은 유리병은 매번 같은 자리, 같은 포맷으로 들어갑니다.</p>
+<small data-i="heroS">예시 콘셉트와 문구입니다.</small>
 </div>
 <div class="scene layer" data-d="28" aria-hidden="true">
 <div class="cloud k2"></div><div class="cloud k3"></div><div class="halo"></div><div class="cloud k1"></div>
-<div class="chip glass c1"><b>DIARY · D-1</b>첫 번째 하늘 편지가 도착했어요</div>
-<div class="chip glass c2"><b>WISH BOTTLE</b>보고 싶은 콘텐츠를 소원으로 접어 주세요</div>
+<div class="chip glass c1"><b>DIARY · D-1</b><span data-i="chip1">첫 번째 하늘 편지가 도착했어요</span></div>
+<div class="chip glass c2"><b>WISH BOTTLE</b><span data-i="chip2">보고 싶은 콘텐츠를 소원으로 접어 주세요</span></div>
 </div>
 </div>
 </section>
@@ -93,7 +94,7 @@ nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:15px;color
 <div class="wrap">
 <h2>Diary</h2>
 <div class="cards" id="diary"></div>
-<p class="note">예시 게시물입니다.</p>
+<p class="note" data-i="diaryNote">예시 게시물입니다.</p>
 </div>
 </section>
 
@@ -128,22 +129,22 @@ nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:15px;color
 <h2>Wish Bottle</h2>
 <div class="grid">
 <div class="panel glass">
-<h3>기다림에 날짜가 붙습니다</h3>
+<h3 data-i="hDate">기다림에 날짜가 붙습니다</h3>
 <div class="steps" id="steps"></div>
-<h3>지금 모인 소원</h3>
+<h3 data-i="hNow">지금 모인 소원</h3>
 <div id="bars"></div>
-<p class="note">일정과 집계는 예시입니다. 내 투표가 더해지면 바로 반영됩니다.</p>
+<p class="note" data-i="barsNote">일정과 집계는 예시입니다. 내 투표가 더해지면 바로 반영됩니다.</p>
 </div>
 <div class="panel glass">
-<h3>영상은 이렇게 시작합니다</h3>
-<div class="thumb" id="thumb"><small>EP.1 오프닝 예시</small><div class="tcrane" aria-hidden="true"><svg viewBox="0 0 100 70"><g id="thumbCrane"></g></svg></div><div class="tpaper"><p id="thumbWish">“체육 시리즈 또 보고 싶어요!”</p></div><button class="play" id="play">▶ 재생</button></div>
-<p class="note">처음엔 종이학만 보이다가, 재생과 함께 종이학이 펼쳐지며 안에 적힌 소원이 드러납니다. 문구는 예시입니다.</p>
+<h3 data-i="hOpen">영상은 이렇게 시작합니다</h3>
+<div class="thumb" id="thumb"><small data-i="thumbLabel">EP.1 오프닝 예시</small><div class="tcrane" aria-hidden="true"><svg viewBox="0 0 100 70"><g id="thumbCrane"></g></svg></div><div class="tpaper"><p id="thumbWish" data-i="thumbWish">“체육 시리즈 또 보고 싶어요!”</p></div><button class="play" id="play">▶ 재생</button></div>
+<p class="note" data-i="openNote">처음엔 종이학만 보이다가, 재생과 함께 종이학이 펼쳐지며 안에 적힌 소원이 드러납니다. 문구는 예시입니다.</p>
 </div>
 </div>
 </div>
 </section>
 
-<style>footer .note{max-width:900px;font-size:16px;line-height:1.7;color:#2a2452;background:#ffffffd9;border-radius:14px;padding:14px 20px;box-shadow:0 6px 20px #2a245222}footer .note b{color:#6b3fd1}</style><footer class="band"><p class="note wrap" style="margin:0 auto 10px"><b>AI 사용 표기</b> · 이 페이지의 디자인 · 코드 · 3D 유리병과 종이학 그래픽 · 화면 문구 · 오르골 효과음은 생성형 AI(Claude, Anthropic)로 제작했습니다. 기획 아이디어(유리병 · 종이학 투표 · 공개 규칙)와 수정 방향은 김예들이 정했습니다.</p><p class="note wrap" style="margin:0 auto">중간발표용 기획 프로토타입입니다. 실제 아티스트 · 소속사의 공식 사이트가 아닙니다. 실제 사이트에서는 유리병을 누르면 아티스트의 기념곡이 재생되며, 이 데모에서는 직접 만든 오르골 효과음으로 대신합니다.</p></footer>
+<style>footer .note{max-width:900px;font-size:16px;line-height:1.7;color:#2a2452;background:#ffffffd9;border-radius:14px;padding:14px 20px;box-shadow:0 6px 20px #2a245222}footer .note b{color:#6b3fd1}</style><footer class="band"><p class="note wrap" style="margin:0 auto 10px" data-ih="ai"><b>AI 사용 표기</b> · 이 페이지의 디자인 · 코드 · 3D 유리병과 종이학 그래픽 · 화면 문구 · 오르골 효과음은 생성형 AI(Claude, Anthropic)로 제작했습니다. 기획 아이디어(유리병 · 종이학 투표 · 공개 규칙)와 수정 방향은 김예들이 정했습니다.</p><p class="note wrap" style="margin:0 auto" data-i="disc">중간발표용 기획 프로토타입입니다. 실제 아티스트 · 소속사의 공식 사이트가 아닙니다. 실제 사이트에서는 유리병을 누르면 아티스트의 기념곡이 재생되며, 이 데모에서는 직접 만든 오르골 효과음으로 대신합니다.</p></footer>
 
 <style>
 .orn{position:fixed;right:max(14px,2.5vw);bottom:max(14px,2.5vw);z-index:6;display:flex;align-items:center;gap:0;background:none;border:0;padding:6px;border-radius:24px}
@@ -191,7 +192,7 @@ dialog::backdrop{background:#03051099;backdrop-filter:blur(4px)}
 .ghost{min-height:48px;padding:0 18px;border-radius:99px;border:1px solid var(--edge);background:transparent;color:var(--ink)}
 @media(max-width:480px){.opt{grid-template-columns:minmax(0,1fr)}}
 </style>
-<button class="orn" id="orn" aria-label="소원 유리병 열기"><span class="tip">소원 유리병</span>
+<button class="orn" id="orn" aria-label="소원 유리병 열기" data-ia="orn"><span class="tip" data-i="tip">소원 유리병</span>
 <svg class="wing l" viewBox="0 0 30 40" aria-hidden="true"><path d="M30 22C22 8 10 2 0 4c6 4 8 8 8 10-5-1-8 1-8 3 6 0 9 2 10 4-4 1-6 3-6 5 8-2 15-1 20 2z"/></svg>
 <canvas id="cSmall"></canvas>
 <svg class="wing r" viewBox="0 0 30 40" aria-hidden="true"><path d="M0 22C8 8 20 2 30 4c-6 4-8 8-8 10 5-1 8 1 8 3-6 0-9 2-10 4 4 1 6 3 6 5-8-2-15-1-20 2z"/></svg>
@@ -199,7 +200,7 @@ dialog::backdrop{background:#03051099;backdrop-filter:blur(4px)}
 
 <dialog id="dlg" aria-labelledby="dlgT">
 <div class="dbox glass" style="background:linear-gradient(160deg,#3b3170f2,#5c4688f2)">
-<div class="dtop"><h3 id="dlgT">소원 투표 용지</h3><div class="music"><span id="mState">♪ 기념곡 재생 중</span><button id="mute">소리 끄기</button></div></div>
+<div class="dtop"><h3 id="dlgT" data-i="dlgT">소원 투표 용지</h3><div class="music"><span id="mState">♪ 기념곡 재생 중</span><button id="mute">소리 끄기</button></div></div>
 <div class="big" aria-hidden="true">
 <svg class="wing l" viewBox="0 0 30 40"><path d="M30 22C22 8 10 2 0 4c6 4 8 8 8 10-5-1-8 1-8 3 6 0 9 2 10 4-4 1-6 3-6 5 8-2 15-1 20 2z"/></svg>
 <canvas id="cBig"></canvas>
@@ -207,19 +208,22 @@ dialog::backdrop{background:#03051099;backdrop-filter:blur(4px)}
 </div>
 <p class="msg" id="msg" role="status"></p>
 <form id="form" class="paper">
-<div class="who"><span>✓ 본인 인증 완료</span><b id="uid"></b><button type="button" id="swap" class="demo">데모: 다른 팬으로 보기</button></div>
-<fieldset><legend>비활동기에 보고 싶은 콘텐츠</legend><div class="opt" id="opts"></div></fieldset>
-<fieldset><legend>용지 색</legend><div class="sw" id="sw"></div></fieldset>
-<label for="wish">멤버에게 남길 소원 한 줄 (선택)</label>
-<input type="text" id="wish" maxlength="40" placeholder="오프닝에서 멤버가 읽어줄 수도 있어요" style="margin-bottom:0">
+<div class="who"><span data-i="verified">✓ 본인 인증 완료</span><b id="uid"></b><button type="button" id="swap" class="demo" data-i="swap">데모: 다른 팬으로 보기</button></div>
+<fieldset><legend data-i="legOpt">비활동기에 보고 싶은 콘텐츠</legend><div class="opt" id="opts"></div></fieldset>
+<fieldset><legend data-i="legColor">용지 색</legend><div class="sw" id="sw"></div></fieldset>
+<label for="wish" data-i="wishLabel">멤버에게 남길 소원 한 줄 (선택)</label>
+<input type="text" id="wish" maxlength="40" placeholder="오프닝에서 멤버가 읽어줄 수도 있어요" data-ip="wishPh" style="margin-bottom:0">
 </form>
-<div class="row"><button class="ghost" id="close" type="button">닫기</button><button class="go" id="send" type="button">종이학으로 접기</button></div>
+<div class="row"><button class="ghost" id="close" type="button" data-i="close">닫기</button><button class="go" id="send" type="button" data-i="send">종이학으로 접기</button></div>
 </div>
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
+const I18N={"ko": {"proto": "기획 프로토타입 · AI 제작", "h1": "구름 위에서 온 편지", "heroP": "활동이 시작되면 열리는 웹사이트의 예시 화면입니다. 콘셉트는 활동마다 바뀌지만, 오른쪽 아래의 작은 유리병은 매번 같은 자리, 같은 포맷으로 들어갑니다.", "heroS": "예시 콘셉트와 문구입니다.", "chip1": "첫 번째 하늘 편지가 도착했어요", "chip2": "보고 싶은 콘텐츠를 소원으로 접어 주세요", "diaryNote": "예시 게시물입니다.", "hDate": "기다림에 날짜가 붙습니다", "hNow": "지금 모인 소원", "barsNote": "일정과 집계는 예시입니다. 내 투표가 더해지면 바로 반영됩니다.", "hOpen": "영상은 이렇게 시작합니다", "thumbLabel": "EP.1 오프닝 예시", "thumbWish": "“체육 시리즈 또 보고 싶어요!”", "openNote": "처음엔 종이학만 보이다가, 재생과 함께 종이학이 펼쳐지며 안에 적힌 소원이 드러납니다. 문구는 예시입니다.", "play": "▶ 재생", "replay": "↺ 다시 보기", "ai": "<b>AI 사용 표기</b> · 이 페이지의 디자인 · 코드 · 3D 유리병과 종이학 그래픽 · 화면 문구 · 번역 · 오르골 효과음은 생성형 AI(Claude, Anthropic)로 제작했습니다. 기획 아이디어(유리병 · 종이학 투표 · 공개 규칙)와 수정 방향은 김예들이 정했습니다.", "disc": "중간발표용 기획 프로토타입입니다. {OFF}실제 사이트에서는 유리병을 누르면 {SONG}이 재생되며, 이 데모에서는 직접 만든 오르골 효과음으로 대신합니다.", "OFF": "실제 아티스트 · 소속사의 공식 사이트가 아닙니다. ", "SONG": "아티스트의 기념곡", "orn": "소원 유리병 열기", "tip": "소원 유리병", "dlgT": "소원 투표 용지", "mPlay": "♪ {SONG} 재생 중", "mPause": "♪ 일시 정지", "mErr": "♪ 소리를 재생할 수 없어요", "muteOff": "소리 끄기", "muteOn": "소리 켜기", "verified": "✓ 본인 인증 완료", "swap": "데모: 다른 팬으로 보기", "legOpt": "비활동기에 보고 싶은 콘텐츠", "legColor": "용지 색", "wishLabel": "멤버에게 남길 소원 한 줄 (선택)", "wishPh": "오프닝에서 멤버가 읽어줄 수도 있어요", "close": "닫기", "send": "종이학으로 접기", "already": "‘{id}’님은 이미 소원을 접었어요 ({opt}). 한 아이디당 한 번만 투표할 수 있어요.", "done": "종이학이 유리병에 들어갔어요. ‘{opt}’ 소원이 비활동기에 배달될 수 있어요.", "opts": ["체육 시리즈", "여행 시리즈", "콜라보 자컨", "요리 · 쿠킹", "숙소 · 일상 브이로그", "캠프 · 야외 예능"], "colors": ["보라", "빨강", "파랑", "초록", "노랑", "분홍"], "diary": [["첫 번째 하늘 편지", "구름 위에서 짧은 편지가 내려왔어요. 내용은 내일 공개됩니다."], ["구름 위 연습실", "새 안무 연습 사진 6장이 열렸어요."], ["날개 깃털 모으기", "다이어리 속 숫자를 모으면 트레일러가 열립니다."]], "steps": [["투표", "사이트 오픈 후 1주"], ["촬영", "투표 결과로 시리즈 촬영"], ["예고편", "활동 종료 1주 전"], ["1편", "비활동기 시작"], ["격주", "편당 20~30분"]]}, "ja": {"proto": "企画プロトタイプ · AI制作", "h1": "雲の上から届いた手紙", "heroP": "活動が始まると開くウェブサイトのサンプル画面です。コンセプトは活動ごとに変わりますが、右下の小さなガラス瓶は毎回同じ場所、同じフォーマットで登場します。", "heroS": "サンプルのコンセプトと文言です。", "chip1": "最初の空からの手紙が届きました", "chip2": "見たいコンテンツを願いごととして折ってください", "diaryNote": "サンプル投稿です。", "hDate": "待ち時間に日付がつきます", "hNow": "いま集まっている願いごと", "barsNote": "日程と集計はサンプルです。あなたの投票はすぐに反映されます。", "hOpen": "動画はこうして始まります", "thumbLabel": "EP.1 オープニング例", "thumbWish": "「体育シリーズをまた見たいです！」", "openNote": "最初は折り鶴だけが見え、再生と同時に折り鶴が開いて、中に書かれた願いごとが現れます。文言はサンプルです。", "play": "▶ 再生", "replay": "↺ もう一度見る", "ai": "<b>AI使用表記</b> · このページのデザイン・コード・3Dガラス瓶と折り鶴のグラフィック・画面の文言・翻訳・オルゴール効果音は生成AI（Claude, Anthropic）で制作しました。企画アイデア（ガラス瓶・折り鶴投票・公開ルール）と修正方針は김예들が決めました。", "disc": "中間発表用の企画プロトタイプです。{OFF}実際のサイトではガラス瓶を押すと{SONG}が流れますが、このデモでは自作のオルゴール効果音で代用しています。", "OFF": "実在のアーティスト・事務所の公式サイトではありません。", "SONG": "アーティストの記念曲", "orn": "願いのガラス瓶を開く", "tip": "願いのガラス瓶", "dlgT": "願いごと投票用紙", "mPlay": "♪ {SONG} 再生中", "mPause": "♪ 一時停止", "mErr": "♪ 音を再生できません", "muteOff": "音を消す", "muteOn": "音を出す", "verified": "✓ 本人認証済み", "swap": "デモ：別のファンで見る", "legOpt": "非活動期に見たいコンテンツ", "legColor": "用紙の色", "wishLabel": "メンバーへの願いごと一行（任意）", "wishPh": "オープニングでメンバーが読んでくれるかも", "close": "閉じる", "send": "折り鶴にする", "already": "「{id}」さんはすでに願いごとを折りました（{opt}）。1つのIDにつき1回だけ投票できます。", "done": "折り鶴がガラス瓶に入りました。「{opt}」の願いごとが非活動期に届くかもしれません。", "opts": ["体育シリーズ", "旅行シリーズ", "コラボ企画", "料理・クッキング", "宿舎・日常Vlog", "キャンプ・野外バラエティ"], "colors": ["紫", "赤", "青", "緑", "黄", "ピンク"], "diary": [["最初の空からの手紙", "雲の上から短い手紙が届きました。内容は明日公開されます。"], ["雲の上の練習室", "新しいダンス練習の写真6枚が公開されました。"], ["羽根を集めよう", "ダイアリーの数字を集めると予告編が開きます。"]], "steps": [["投票", "サイトオープン後1週間"], ["撮影", "投票結果でシリーズを撮影"], ["予告編", "活動終了の1週間前"], ["第1話", "非活動期スタート"], ["隔週", "1話20〜30分"]]}, "en": {"proto": "Concept prototype · Made with AI", "h1": "A Letter from Above the Clouds", "heroP": "This is a sample of the website that opens when a new activity begins. The concept changes every activity, but the small glass bottle in the bottom-right corner always stays in the same place, in the same format.", "heroS": "Sample concept and copy.", "chip1": "The first letter from the sky has arrived", "chip2": "Fold the content you want to see into a wish", "diaryNote": "Sample posts.", "hDate": "Waiting now comes with a date", "hNow": "Wishes collected so far", "barsNote": "Dates and counts are samples. Your vote is reflected right away.", "hOpen": "This is how each episode begins", "thumbLabel": "EP.1 opening sample", "thumbWish": "“I want to see the sports series again!”", "openNote": "At first you only see a paper crane. When it plays, the crane unfolds to reveal the wish written inside. Sample copy.", "play": "▶ Play", "replay": "↺ Watch again", "ai": "<b>AI disclosure</b> · The design, code, 3D bottle and paper-crane graphics, on-screen copy, translations and music-box sound on this page were made with generative AI (Claude, Anthropic). The planning idea (glass bottle, paper-crane vote, release rules) and revision direction were decided by 김예들.", "disc": "A concept prototype for a mid-term presentation. {OFF}On the real site, clicking the bottle plays {SONG}; this demo uses a self-made music-box sound instead.", "OFF": "This is not an official site of any real artist or agency. ", "SONG": "the artist's anniversary song", "orn": "Open the wish bottle", "tip": "Wish bottle", "dlgT": "Wish ballot", "mPlay": "♪ Playing {SONG}", "mPause": "♪ Paused", "mErr": "♪ Sound unavailable", "muteOff": "Mute", "muteOn": "Unmute", "verified": "✓ Identity verified", "swap": "Demo: switch fan", "legOpt": "Content you want to see during the break", "legColor": "Paper color", "wishLabel": "A one-line wish for the members (optional)", "wishPh": "Members might read it in the opening", "close": "Close", "send": "Fold into a crane", "already": "“{id}” has already folded a wish ({opt}). Each ID can vote only once.", "done": "Your crane is in the bottle. Your “{opt}” wish may be delivered during the break.", "opts": ["Sports series", "Travel series", "Collab content", "Cooking", "Dorm & daily vlog", "Camp & outdoor variety"], "colors": ["Purple", "Red", "Blue", "Green", "Yellow", "Pink"], "diary": [["The first letter from the sky", "A short letter has come down from above the clouds. It opens tomorrow."], ["Practice room above the clouds", "6 new dance practice photos are now open."], ["Collect the feathers", "Collect the numbers hidden in the diary to unlock the trailer."]], "steps": [["Vote", "1 week after the site opens"], ["Filming", "Series filmed from the vote results"], ["Trailer", "1 week before the activity ends"], ["EP.1", "The break begins"], ["Biweekly", "20–30 min per episode"]]}, "zh": {"proto": "企划原型 · AI 制作", "h1": "来自云端的信", "heroP": "这是新活动开始时开放的网站示例页面。每次活动的概念都会改变，但右下角的小玻璃瓶始终以相同的位置、相同的形式出现。", "heroS": "示例概念与文案。", "chip1": "第一封天空来信已送达", "chip2": "把想看的内容折成心愿吧", "diaryNote": "示例帖子。", "hDate": "等待有了日期", "hNow": "目前收集到的心愿", "barsNote": "日程与统计均为示例。你的投票会立即反映。", "hOpen": "视频将这样开始", "thumbLabel": "EP.1 开场示例", "thumbWish": "“还想再看运动系列！”", "openNote": "一开始只能看到纸鹤，播放的同时纸鹤展开，露出里面写着的心愿。文案为示例。", "play": "▶ 播放", "replay": "↺ 再看一次", "ai": "<b>AI 使用说明</b> · 本页面的设计、代码、3D 玻璃瓶与纸鹤图形、页面文案、翻译及八音盒音效均由生成式 AI（Claude, Anthropic）制作。企划创意（玻璃瓶、纸鹤投票、公开规则）与修改方向由 김예들 决定。", "disc": "这是期中发表用的企划原型。{OFF}在真实网站中点击玻璃瓶会播放{SONG}，本演示以自制的八音盒音效代替。", "OFF": "并非真实艺人或经纪公司的官方网站。", "SONG": "艺人的纪念曲", "orn": "打开心愿瓶", "tip": "心愿瓶", "dlgT": "心愿投票纸", "mPlay": "♪ 正在播放{SONG}", "mPause": "♪ 已暂停", "mErr": "♪ 无法播放声音", "muteOff": "静音", "muteOn": "开启声音", "verified": "✓ 已完成实名认证", "swap": "演示：切换为其他粉丝", "legOpt": "空窗期想看的内容", "legColor": "纸张颜色", "wishLabel": "给成员的一句心愿（选填）", "wishPh": "成员可能会在开场时读出来", "close": "关闭", "send": "折成纸鹤", "already": "“{id}”已经折过心愿了（{opt}）。每个账号只能投票一次。", "done": "纸鹤已放进玻璃瓶。“{opt}”的心愿可能会在空窗期送达。", "opts": ["运动系列", "旅行系列", "联动企划", "料理·烹饪", "宿舍·日常 Vlog", "露营·户外综艺"], "colors": ["紫色", "红色", "蓝色", "绿色", "黄色", "粉色"], "diary": [["第一封天空来信", "云端飘下一封短信。内容将于明天公开。"], ["云端练习室", "6 张新舞蹈练习照片已开放。"], ["收集羽毛", "收集日记中的数字即可解锁预告片。"]], "steps": [["投票", "网站开放后 1 周"], ["拍摄", "根据投票结果拍摄系列"], ["预告片", "活动结束前 1 周"], ["第 1 集", "空窗期开始"], ["隔周", "每集 20~30 分钟"]]}};
+let L="ko";try{L=localStorage.getItem("wishbottle.lang")||({ja:"ja",en:"en",zh:"zh"})[navigator.language.slice(0,2)]||"ko"}catch(e){}
+const T=(k,v={})=>{let t=I18N[L][k];t=t.replace(/\{(OFF|SONG)\}/g,(m,x)=>I18N[L][x]);return t.replace(/\{(\w+)\}/g,(m,x)=>v[x]??m)};
 const OPTS=[["sport","체육 시리즈"],["trip","여행 시리즈"],["collab","콜라보 자컨"],["cook","요리 · 쿠킹"],["vlog","숙소 · 일상 브이로그"],["camp","캠프 · 야외 예능"]];
 const BASE={sport:412,trip:356,collab:298,cook:174,vlog:233,camp:191};
 const COLORS=[["#CDB8FF","보라"],["#FFB3BA","빨강"],["#B5D3FF","파랑"],["#B8F0D2","초록"],["#FFEFA6","노랑"],["#FFC8E6","분홍"]];
@@ -271,10 +275,10 @@ const small=bottle($("cSmall"),52,64,10);
 let big=null;
 
 /* 화면 */
-$("diary").innerHTML=DIARY.map(([a,b,c])=>`<article class="card glass"><b>${a}</b><h3>${b}</h3><p>${c}</p></article>`).join("");
+function diary(){$("diary").innerHTML=DIARY.map(([a,b,c])=>`<article class="card glass"><b>${a}</b><h3>${b}</h3><p>${c}</p></article>`).join("")}
 function steps(){const d0=new Date();d0.setHours(0,0,0,0);const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};const f=d=>`${d.getMonth()+1}.${d.getDate()}`;
   const ve=add(d0,6),st=add(d0,7),end=add(st,42),tr=add(end,-7);
-  const S=[["투표",`${f(d0)} ~ ${f(ve)}`,"사이트 오픈 후 1주"],["촬영",`${f(st)} ~`,"투표 결과로 시리즈 촬영"],["예고편",f(tr),"활동 종료 1주 전"],["1편",f(end),"비활동기 시작"],["격주",`${f(add(end,14))} · ${f(add(end,28))}`,"편당 20~30분"]];
+  const D=[`${f(d0)} ~ ${f(ve)}`,`${f(st)} ~`,f(tr),f(end),`${f(add(end,14))} · ${f(add(end,28))}`],S=I18N[L].steps.map(([a,c],i)=>[a,D[i],c]);
   $("steps").innerHTML=S.map(([a,b,c])=>`<div class="step"><b>${a}</b><span>${b}</span><small>${c}</small></div>`).join("")}
 function render(){const c={...BASE};mine().forEach(v=>c[v.opt]++);const tot=Object.values(c).reduce((a,b)=>a+b,0),mx=Math.max(...Object.values(c)),my=new Set(mine().map(v=>v.opt));
   $("bars").innerHTML=OPTS.map(([k,l])=>`<div class="bar${my.has(k)?" mine":""}"><span>${l}</span><div class="t"><i style="width:${(c[k]/mx*100).toFixed(1)}%"></i></div><em>${Math.round(c[k]/tot*100)}%</em></div>`).join("");
@@ -287,16 +291,16 @@ if(!reduce){
 }
 
 /* 투표 용지 */
-$("opts").innerHTML=OPTS.map(([k,l],i)=>`<label><input type="radio" name="opt" value="${k}" ${i==0?"checked":""}>${l}</label>`).join("");
-$("sw").innerHTML=COLORS.map(([c,n],i)=>`<button type="button" aria-pressed="${i==0}" aria-label="${n}" data-c="${c}"><i style="background:${c}"></i></button>`).join("");
+function form(){const cur=(document.querySelector("input[name=opt]:checked")||{}).value||OPTS[0][0];$("opts").innerHTML=OPTS.map(([k,l])=>`<label><input type="radio" name="opt" value="${k}" ${k==cur?"checked":""}>${l}</label>`).join("");
+$("sw").innerHTML=COLORS.map(([c,n])=>`<button type="button" aria-pressed="${c==color}" aria-label="${n}" data-c="${c}"><i style="background:${c}"></i></button>`).join("")}
 $("sw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;color=b.dataset.c;[...$("sw").children].forEach(x=>x.setAttribute("aria-pressed",x===b));$("form").style.setProperty("--pc",color);$("sw").style.setProperty("--c",color)});
 
 /* 오르골 효과음 (실제 사이트에서는 '1000' 음원 자리) */
 let ac=null,timer=null,muted=false;const notes=[523.25,659.25,783.99,1046.5,783.99,659.25,587.33,698.46,880,698.46,587.33,493.88];
-function play(){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){$("mState").textContent="♪ 소리를 재생할 수 없어요";return}
+function play(){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){$("mState").textContent=T("mErr");return}$("mState").textContent=T("mPlay");
   let i=0;clearInterval(timer);const tk=()=>{const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.1,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.2)};tk();timer=setInterval(tk,420);$("mState").textContent="♪ 기념곡 재생 중"}
 const stop=()=>{clearInterval(timer);timer=null};
-$("mute").addEventListener("click",()=>{muted=!muted;$("mute").textContent=muted?"소리 켜기":"소리 끄기";if(muted){stop();$("mState").textContent="♪ 일시 정지"}else play()});
+$("mute").addEventListener("click",()=>{muted=!muted;$("mute").textContent=T(muted?"muteOn":"muteOff");if(muted){stop();$("mState").textContent=T("mPause")}else play()});
 
 function open(){$("msg").textContent="";const f=$("form");f.classList.remove("fold");f.style.display="";$("send").disabled=false;f.style.setProperty("--pc",color);
   try{$("dlg").showModal()}catch(e){$("dlg").setAttribute("open","")}
@@ -310,11 +314,11 @@ const setFan=n=>{fan=n;$("uid").textContent=n;try{localStorage.setItem("wishbott
 $("swap").addEventListener("click",()=>{setFan("sample_fan"+String(Math.floor(Math.random()*900)+100));$("msg").textContent="";$("send").disabled=false;const f=$("form");f.classList.remove("fold");f.style.display=""});
 $("send").addEventListener("click",()=>{
   const id=fan;
-  if(store.votes[id]){const v=store.votes[id];$("msg").textContent=`‘${id}’님은 이미 소원을 접었어요 (${OPTS.find(o=>o[0]==v.opt)[1]}). 한 아이디당 한 번만 투표할 수 있어요.`;return}
+  if(store.votes[id]){const v=store.votes[id];$("msg").textContent=T("already",{id,opt:OPTS.find(o=>o[0]==v.opt)[1]});return}
   const opt=document.querySelector('input[name=opt]:checked').value,wish=$("wish").value.trim().slice(0,40);
   store.votes[id]={opt,color,wish,at:Date.now()};save();$("send").disabled=true;
   const f=$("form");
-  const finish=()=>{f.style.display="none";big&&big.add("#FFFFFF",true);small&&small.add("#FFFFFF",false);render();$("msg").textContent=`종이학이 유리병에 들어갔어요. ‘${OPTS.find(o=>o[0]==opt)[1]}’ 소원이 비활동기에 배달될 수 있어요.`};
+  const finish=()=>{f.style.display="none";big&&big.add("#FFFFFF",true);small&&small.add("#FFFFFF",false);render();$("msg").textContent=T("done",{opt:OPTS.find(o=>o[0]==opt)[1]})};
   if(reduce){finish();return}
   $("dlg").querySelector(".dbox").scrollTo({top:0,behavior:"smooth"});
   const r=f.getBoundingClientRect();f.classList.add("fold");
@@ -322,8 +326,12 @@ $("send").addEventListener("click",()=>{
   setTimeout(finish,1900);
 });
 
-$("play").addEventListener("click",()=>{const t=$("thumb"),on=t.classList.toggle("on");$("play").textContent=on?"↺ 다시 보기":"▶ 재생"});
-steps();render();
+$("play").addEventListener("click",()=>{const t=$("thumb"),on=t.classList.toggle("on");$("play").textContent=T(on?"replay":"play")});
+function apply(){document.documentElement.lang=L;$("lang").value=L;const d=I18N[L];OPTS.forEach((o,i)=>o[1]=d.opts[i]);COLORS.forEach((o,i)=>o[1]=d.colors[i]);DIARY.forEach((o,i)=>{o[1]=d.diary[i][0];o[2]=d.diary[i][1]});
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T(e.dataset.i));document.querySelectorAll("[data-ih]").forEach(e=>e.innerHTML=T(e.dataset.ih));document.querySelectorAll("[data-ip]").forEach(e=>e.placeholder=T(e.dataset.ip));document.querySelectorAll("[data-ia]").forEach(e=>e.setAttribute("aria-label",T(e.dataset.ia)));
+  $("play").textContent=T($("thumb").classList.contains("on")?"replay":"play");$("mute").textContent=T(muted?"muteOn":"muteOff");$("mState").textContent=T(muted?"mPause":"mPlay");$("msg").textContent="";diary();form();steps();render()}
+$("lang").addEventListener("change",e=>{L=e.target.value;try{localStorage.setItem("wishbottle.lang",L)}catch(x){}apply()});
+apply();
 }
 </script>
 </body>
